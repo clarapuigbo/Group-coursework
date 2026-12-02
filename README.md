@@ -4,19 +4,15 @@ Group coursework for **MPHY0058 – Introduction to Programming in Biomedical En
 
 ## About the project
 
-Each heartbeat changes the amount of blood in the fingertip, which slightly changes the amount of light that reaches an optical sensor or a camera. This technique is called photoplethysmography (PPG). In this project we use Python to turn two PPG recordings into a heart-rate estimate:
+Heart rate can be measured with light. Each heartbeat briefly increases the amount of blood in the fingertip, and blood absorbs light, so the amount of light reaching a sensor or a camera changes slightly with every beat. This technique is called photoplethysmography (PPG). It is used in pulse oximeters and smartwatches, and it can also work with a smartphone camera and flash.
 
-- **Problem 1 – Optical sensor:** `heart_beat_signal.csv` contains about 30 s of reflected-light measurements (time in seconds and amplitude). We remove the mean, compute the Fast Fourier Transform (FFT) and take the strongest peak between 0.7 and 3.5 Hz.
-- **Problem 2 – Finger video:** `video_of_finger.MOV` is a video of a fingertip over a phone camera (about 1 min). We compute the mean grayscale value of every frame, detrend and band-pass filter the signal (0.7–3.0 Hz), then take the strongest FFT peak.
+In this project we use Python to turn two PPG recordings into a heart-rate estimate. The heartbeat repeats at a roughly constant rate, so it appears as a strong peak at that frequency when the signal is analysed with the Fast Fourier Transform (FFT). Converting that frequency to beats per minute gives the heart rate: heart rate (bpm) = 60 × frequency (Hz).
 
-In both cases, heart rate (bpm) = 60 × peak frequency (Hz).
+- **Problem 1 – Optical sensor:** `heart_beat_signal.csv` contains about 30 s of reflected-light measurements (time in seconds and amplitude). We remove the mean, compute the FFT and take the strongest peak in the range of plausible heart rates (0.7–3.5 Hz).
+- **Problem 2 – Finger video:** `video_of_finger.MOV` is a video of a fingertip over a phone camera (about 1 min). We compute the mean grayscale value of every frame to get a signal over time, remove the slow drift, band-pass filter it (0.7–3.0 Hz) and take the strongest FFT peak.
 
-| | Estimated heart rate |
-|---|---|
-| Problem 1 (optical sensor) | 55.1 bpm |
-| Problem 2 (finger video) | 71.9 bpm |
+The report discusses the methods, the results, the sources of error and possible improvements.
 
-These come from two different recordings, so they are not expected to match. They have not been checked against a reference device such as an ECG. The full method, figures and discussion are in the report.
 
 ## Repository contents
 
