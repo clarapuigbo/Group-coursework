@@ -26,7 +26,7 @@ The report discusses the methods, the results, the sources of error and possible
    ```
    pip install numpy pandas matplotlib scipy opencv-python pyvideoreader jupyter
    ```
-2. Copy `video_of_finger.MOV` into the `data/` folder. It is too large to be stored in the repository.
+2. The input files are in the `data/` folder. If you clone from GitHub, copy `video_of_finger.MOV` into it first, because it is too large to be stored in the repository.
 3. Open the notebook in VS Code or Jupyter and run all cells from top to bottom. Problem 1 does not need the video.
 
 ## Team
